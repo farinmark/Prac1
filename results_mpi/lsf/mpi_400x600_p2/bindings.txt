@@ -1,0 +1,2 @@
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 148987's current affinity list: 0-7
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 148988's current affinity list: 8-15

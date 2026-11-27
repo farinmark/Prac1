@@ -1,0 +1,65 @@
+polus-c3-ib.bmc.hpc.cs.msu.ru
+Linux polus-c3-ib.bmc.hpc.cs.msu.ru 3.10.0-693.el7.ppc64le #1 SMP Thu Jul 6 19:59:44 EDT 2017 ppc64le ppc64le ppc64le GNU/Linux
+Architecture:          ppc64le
+Byte Order:            Little Endian
+CPU(s):                160
+On-line CPU(s) list:   0-159
+Thread(s) per core:    8
+Core(s) per socket:    10
+Socket(s):             2
+NUMA node(s):          2
+Model:                 1.0 (pvr 004c 0100)
+Model name:            POWER8NVL (raw), altivec supported
+CPU max MHz:           4023.0000
+CPU min MHz:           2061.0000
+Hypervisor vendor:     (null)
+Virtualization type:   full
+L1d cache:             64K
+L1i cache:             32K
+L2 cache:              512K
+L3 cache:              8192K
+NUMA node0 CPU(s):     0-79
+NUMA node1 CPU(s):     80-159
+              total        used        free      shared  buff/cache   available
+Mem:           251G        7.1G        239G         13M        4.6G        240G
+Swap:            0B          0B          0B
+LSB_EXEC_CLUSTER=MSUCluster
+LSB_EFFECTIVE_RSRCREQ=select[type == local] order[r15s:pg] span[ptile=16] affinity[core(1)*1] 
+LSB_BATCH_JID=1628301
+LSB_TRAPSIGS=trap # 15 10 12 2 1
+LSB_ERRORFILE=mpi_800.1628301.err
+LSB_MAX_NUM_PROCESSORS=32
+LSB_JOBRES_CALLBACK=38799@polus-c3-ib.bmc.hpc.cs.msu.ru
+LSB_JOBID=1628301
+LSB_JOB_EXECUSER=edu-cmc-skmodel26-609-09
+LSB_JOBRES_PID=150630
+LSB_JOBNAME=p13_mpi_800
+LSB_PROJECT_NAME=default
+LSB_EEXEC_REAL_UID=
+LSB_SUB_RES_REQ=span[ptile=16] affinity[core(1)]
+LSB_UNIXGROUP_INT=edu-cmc-skmodel26
+LSB_HOSTS=polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru
+LSB_JOBFILENAME=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1795633169.1628301
+LSB_JOBINDEX=0
+LSB_EXIT_PRE_ABORT=99
+LSB_JOBEXIT_STAT=0
+LSB_RES_GET_FANOUT_INFO=Y
+LSB_CHKFILENAME=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1795633169.1628301
+LOADEDMODULES=OpenMPI/4.0.2
+LSB_DJOB_HOSTFILE=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1795633169.1628301.hostfile
+LSB_AFFINITY_HOSTFILE=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1795633169.1628301.hostAffinityFile
+LSB_EXEC_HOSTTYPE=LINUXPPC64LE
+LSB_DJOB_NUMPROC=32
+LSB_ACCT_FILE=/tmp/1628301.tmpdir/.1795633169.1628301.acct
+LSB_SUB_HOST=polus-ib.bmc.hpc.cs.msu.ru
+LSB_SUB_USER=edu-cmc-skmodel26-609-09
+LSB_OUTPUTFILE=mpi_800.1628301.out
+LSB_MCPU_HOSTS=polus-c3-ib.bmc.hpc.cs.msu.ru 16 polus-c2-ib.bmc.hpc.cs.msu.ru 16 
+LSB_QUEUE=short
+LSB_OUTDIR=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/Prac1
+LSB_ECHKPNT_RSH_CMD=ssh
+OMP_NUM_THREADS=1
+LSB_XFER_OP=
+LSB_EEXEC_REAL_GID=
+LSB_BIND_CPU_LIST=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127
+LSB_DJOB_RANKFILE=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1795633169.1628301.hostfile

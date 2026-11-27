@@ -1,0 +1,32 @@
+#!/bin/bash
+#BSUB -J p13_mpi_800
+#BSUB -q short
+#BSUB -n 32
+#BSUB -W 00:30
+#BSUB -R "span[ptile=16] affinity[core(1)]"
+#BSUB -o mpi_800.%J.out
+#BSUB -e mpi_800.%J.err
+
+set -e
+export OMP_NUM_THREADS=1
+out=${MPI_RESULTS:-results_mpi/lsf}
+mkdir -p "$out"
+(hostname; uname -a; lscpu; free -h; env | grep -E '^(LSB_|OMP_|LOADEDMODULES=)') > "$out/environment_800x1200.txt"
+
+dir="$out/serial_800x1200_p1"
+mkdir "$dir"
+for r in 0 1 2 3; do
+    ./bin/poisson_serial -M 800 -N 1200 --repeat "$r" --csv "$dir/runs.csv" \
+        --save "$dir/solution.npy" --history "$dir/history.csv" --log "$dir/r$r.log" > "$dir/r$r.log"
+done
+
+for p in 4 8 16 32; do
+    dir="$out/mpi_800x1200_p$p"
+    mkdir "$dir"
+    mpiexec -n "$p" bash -c 'echo "$(hostname) $(taskset -pc $$)"' > "$dir/bindings.txt"
+    for r in 0 1 2 3; do
+        echo "### grid=800x1200 ranks=$p repeat=$r"
+        mpiexec -n "$p" ./bin/poisson_mpi -M 800 -N 1200 --repeat "$r" --csv "$dir/runs.csv" \
+            --save "$dir/solution.npy" --history "$dir/history.csv" --log "$dir/r$r.log" > "$dir/r$r.log"
+    done
+done

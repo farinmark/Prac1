@@ -1,0 +1,16 @@
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151588's current affinity list: 0-7
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151589's current affinity list: 8-15
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151592's current affinity list: 16-23
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151597's current affinity list: 24-31
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151602's current affinity list: 32-39
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151607's current affinity list: 40-47
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151612's current affinity list: 48-55
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151617's current affinity list: 56-63
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151622's current affinity list: 64-71
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151627's current affinity list: 72-79
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151634's current affinity list: 80-87
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151635's current affinity list: 88-95
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151640's current affinity list: 96-103
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151647's current affinity list: 104-111
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151652's current affinity list: 112-119
+polus-c3-ib.bmc.hpc.cs.msu.ru pid 151657's current affinity list: 120-127

@@ -1,19 +1,20 @@
 #include "pcg.hpp"
+#include "comm.hpp"
 
 #include <cmath>
 
 static void apply_A(const Grid& g, const std::vector<double>& Q, const std::vector<double>& u,
                     std::vector<double>& q, double* s) {
-    const int M = g.M, N = g.N, st = g.stride;
+    const int nx = g.nx, ny = g.ny, st = g.stride;
     const double ih1 = g.ih1, ih2 = g.ih2;
     const double* U = u.data();
     const double* QQ = Q.data();
     double* R = q.data();
     double uq = 0.0, uu = 0.0;
 #pragma omp parallel for reduction(+:uq,uu) schedule(static)
-    for (int i = 1; i < M; ++i) {
+    for (int i = 1; i <= nx; ++i) {
         const int base = i * st;
-        for (int j = 1; j < N; ++j) {
+        for (int j = 1; j <= ny; ++j) {
             const int k = base + j;
             const double c = U[k];
             const double v = (2.0 * c - U[k - st] - U[k + st]) * ih1
@@ -29,27 +30,31 @@ static void apply_A(const Grid& g, const std::vector<double>& Q, const std::vect
 
 void pcg_solve(const Grid& g, const Problem& pb, const Params& P,
                std::vector<double>& w, Result& res, std::vector<double>* hist) {
-    const size_t L = g.size();
-    const int M = g.M, N = g.N, st = g.stride;
+    const size_t L = g.local_size();
+    const int nx = g.nx, ny = g.ny, st = g.stride;
     std::vector<double> r(L, 0.0), z(L, 0.0), p(L, 0.0), q(L, 0.0);
     w.assign(L, 0.0);
-    const double cellE = g.h1 * g.h2;   // ||u||_E^2 = h1 h2 sum u^2
+    const double cellE = g.h1 * g.h2;
 
-    double bnorm2 = 0, rho = 0;
+    double bnorm2, rho;
     {
-        // w = 0, r = b, z = D^{-1} r, p = z
+
+        double bb = 0, rz = 0;
         double* R = r.data(); double* Z = z.data(); double* PP = p.data();
         const double* B = pb.b.data(); const double* Di = pb.dinv.data();
-#pragma omp parallel for reduction(+:bnorm2,rho) schedule(static)
-        for (int i = 1; i < M; ++i)
-            for (int j = 1; j < N; ++j) {
+#pragma omp parallel for reduction(+:bb,rz) schedule(static)
+        for (int i = 1; i <= nx; ++i)
+            for (int j = 1; j <= ny; ++j) {
                 const int k = i * st + j;
                 R[k] = B[k];
                 Z[k] = Di[k] * R[k];
                 PP[k] = Z[k];
-                bnorm2 += B[k] * B[k];
-                rho += R[k] * Z[k];
+                bb += B[k] * B[k];
+                rz += R[k] * Z[k];
             }
+        double s[2] = {bb, rz};
+        comm::allreduce_sum(s, 2);
+        bnorm2 = s[0]; rho = s[1];
     }
     const double bnorm = std::sqrt(bnorm2);
     res.relres0 = 1.0;
@@ -61,8 +66,10 @@ void pcg_solve(const Grid& g, const Problem& pb, const Params& P,
     while (res.status == "RUNNING") {
         if (k >= P.maxit) { res.status = "MAXIT"; res.reason = "iteration_limit"; break; }
         ++k;
+        comm::halo_exchange(g, p);
         double s1[2] = {0, 0};
         apply_A(g, pb.Q, p, q, s1);
+        comm::allreduce_sum(s1, 2);
         const double pq = s1[0], pp = s1[1];
         if (!std::isfinite(pq) || !std::isfinite(pp)) { res.status = "NAN"; res.reason = "nan_in_pAp"; break; }
         if (pq <= 0.0) { res.status = "BREAKDOWN"; res.reason = "pAp_nonpositive"; break; }
@@ -74,8 +81,8 @@ void pcg_solve(const Grid& g, const Problem& pb, const Params& P,
             const double* PP = p.data(); const double* QQ = q.data();
             const double* B = pb.b.data(); const double* Di = pb.dinv.data();
 #pragma omp parallel for reduction(+:rz,rr,bw,rw) schedule(static)
-            for (int i = 1; i < M; ++i)
-                for (int j = 1; j < N; ++j) {
+            for (int i = 1; i <= nx; ++i)
+                for (int j = 1; j <= ny; ++j) {
                     const int kk = i * st + j;
                     const double wn = W[kk] + alpha * PP[kk];
                     const double rn = R[kk] - alpha * QQ[kk];
@@ -85,6 +92,9 @@ void pcg_solve(const Grid& g, const Problem& pb, const Params& P,
                     bw += B[kk] * wn; rw += rn * wn;
                 }
         }
+        double s2[4] = {rz, rr, bw, rw};
+        comm::allreduce_sum(s2, 4);
+        rz = s2[0]; rr = s2[1]; bw = s2[2]; rw = s2[3];
 
         const double step = std::fabs(alpha) * std::sqrt(cellE * pp);
         const double relres = std::sqrt(rr) / bnorm;
@@ -94,6 +104,7 @@ void pcg_solve(const Grid& g, const Problem& pb, const Params& P,
         if (!std::isfinite(step) || !std::isfinite(relres) || !std::isfinite(J)) {
             res.status = "NAN"; res.reason = "nan_in_iteration"; break;
         }
+
         bool restart_now = false;
         const double incr = J - Jprev;
         const double tolJ = 1e-12 * (std::fabs(J) + std::fabs(bw)) + 1e-300;
@@ -115,8 +126,8 @@ void pcg_solve(const Grid& g, const Problem& pb, const Params& P,
         {
             double* PP = p.data(); const double* Z = z.data();
 #pragma omp parallel for schedule(static)
-            for (int i = 1; i < M; ++i)
-                for (int j = 1; j < N; ++j) {
+            for (int i = 1; i <= nx; ++i)
+                for (int j = 1; j <= ny; ++j) {
                     const int kk = i * st + j;
                     PP[kk] = Z[kk] + beta * PP[kk];
                 }
@@ -124,20 +135,23 @@ void pcg_solve(const Grid& g, const Problem& pb, const Params& P,
     }
 }
 
-double true_residual(const Grid& g, const Problem& pb, const std::vector<double>& w) {
-    const int M = g.M, N = g.N, st = g.stride;
-    std::vector<double> q(g.size(), 0.0);
+double true_residual(const Grid& g, const Problem& pb, std::vector<double>& w) {
+    const int nx = g.nx, ny = g.ny, st = g.stride;
+    std::vector<double> q(g.local_size(), 0.0);
+    comm::halo_exchange(g, w);
     double s[2] = {0, 0};
     apply_A(g, pb.Q, w, q, s);
     double tr = 0, bb = 0;
     const double* B = pb.b.data(); const double* QQ = q.data();
 #pragma omp parallel for reduction(+:tr,bb) schedule(static)
-    for (int i = 1; i < M; ++i)
-        for (int j = 1; j < N; ++j) {
+    for (int i = 1; i <= nx; ++i)
+        for (int j = 1; j <= ny; ++j) {
             const int kk = i * st + j;
             const double d = B[kk] - QQ[kk];
             tr += d * d;
             bb += B[kk] * B[kk];
         }
-    return bb > 0 ? std::sqrt(tr / bb) : 0.0;
+    double v[2] = {tr, bb};
+    comm::allreduce_sum(v, 2);
+    return v[1] > 0 ? std::sqrt(v[0] / v[1]) : 0.0;
 }

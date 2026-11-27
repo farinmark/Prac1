@@ -1,1 +1,6 @@
-bin
+/bin/
+/Prac1_smoothed/
+/padding_study/
+/analysis/
+/results_mpi/meta/
+/results_mpi/lsf_early/

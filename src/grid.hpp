@@ -1,18 +1,21 @@
 #pragma once
 #include <cmath>
-#include <cstddef>
 #include <vector>
+
+#include "decomp.hpp"
 
 struct Grid {
     int M, N;
     double h1, h2, ih1, ih2;
     double eps;
+    Decomp dec;
+    int px, py, cx, cy;
+    int nx, ny, gi0, gj0;
     int stride;
     inline int id(int i, int j) const { return i * stride + j; }
-    size_t size() const { return (size_t)(M + 1) * (N + 1); }
+    size_t local_size() const { return (size_t)(nx + 2) * (ny + 2); }
 };
 
-// Коэффициенты разностной задачи.
 struct Problem {
     std::vector<double> Q, dinv, b;
     double area_sum;

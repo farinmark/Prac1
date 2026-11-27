@@ -49,6 +49,7 @@ inline double poly_area(const Pt* p, int n) {
 }
 
 inline double cell_area(double x0, double x1, double y0, double y1) {
+
     if (x1 <= -5.0 || x0 >= 5.0 || y1 <= -3.0 || y0 >= 3.0) return 0.0;
     Pt a[CLIP_MAX], b[CLIP_MAX];
     int n = D_NV;
