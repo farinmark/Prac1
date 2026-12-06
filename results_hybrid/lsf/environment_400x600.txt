@@ -1,0 +1,61 @@
+polus-c3-ib.bmc.hpc.cs.msu.ru
+Architecture:          ppc64le
+Byte Order:            Little Endian
+CPU(s):                160
+On-line CPU(s) list:   0-3,8-11,16-19,24-27,32-35,40-43,48-51,56-59,64-67,72-75,80-83,88-91,96-99,104-107,112-115,120-123,128-131,136-139,144-147,152-155
+Off-line CPU(s) list:  4-7,12-15,20-23,28-31,36-39,44-47,52-55,60-63,68-71,76-79,84-87,92-95,100-103,108-111,116-119,124-127,132-135,140-143,148-151,156-159
+Thread(s) per core:    4
+Core(s) per socket:    10
+Socket(s):             2
+NUMA node(s):          2
+Model:                 1.0 (pvr 004c 0100)
+Model name:            POWER8NVL (raw), altivec supported
+CPU max MHz:           4023.0000
+CPU min MHz:           2061.0000
+Hypervisor vendor:     (null)
+Virtualization type:   full
+L1d cache:             64K
+L1i cache:             32K
+L2 cache:              512K
+L3 cache:              8192K
+NUMA node0 CPU(s):     0-3,8-11,16-19,24-27,32-35,40-43,48-51,56-59,64-67,72-75
+NUMA node1 CPU(s):     80-83,88-91,96-99,104-107,112-115,120-123,128-131,136-139,144-147,152-155
+LSB_EXEC_CLUSTER=MSUCluster
+LSB_EFFECTIVE_RSRCREQ=select[type == local] order[r15s:pg] span[hosts=1] affinity[core(1)*1] 
+LSB_BATCH_JID=1650036
+LSB_TRAPSIGS=trap # 15 10 12 2 1
+LSB_ERRORFILE=hybrid_400.1650036.err
+LSB_MAX_NUM_PROCESSORS=16
+LSB_JOBRES_CALLBACK=38028@polus-c3-ib.bmc.hpc.cs.msu.ru
+LSB_JOBID=1650036
+LSB_JOB_EXECUSER=edu-cmc-skmodel26-609-09
+LSB_JOBRES_PID=110894
+LSB_JOBNAME=p13_hybrid_400
+LSB_PROJECT_NAME=default
+LSB_EEXEC_REAL_UID=
+LSB_SUB_RES_REQ=span[hosts=1] affinity[core(1)]
+LSB_UNIXGROUP_INT=edu-cmc-skmodel26
+LSB_HOSTS=polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru
+LSB_JOBFILENAME=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1796580023.1650036
+LSB_JOBINDEX=0
+LSB_EXIT_PRE_ABORT=99
+LSB_JOBEXIT_STAT=0
+LSB_RES_GET_FANOUT_INFO=Y
+LSB_CHKFILENAME=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1796580023.1650036
+LOADEDMODULES=OpenMPI/4.0.2
+LSB_DJOB_HOSTFILE=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1796580023.1650036.hostfile
+LSB_AFFINITY_HOSTFILE=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1796580023.1650036.hostAffinityFile
+LSB_EXEC_HOSTTYPE=LINUXPPC64LE
+LSB_DJOB_NUMPROC=16
+LSB_ACCT_FILE=/tmp/1650036.tmpdir/.1796580023.1650036.acct
+LSB_SUB_HOST=polus-ib.bmc.hpc.cs.msu.ru
+LSB_SUB_USER=edu-cmc-skmodel26-609-09
+LSB_OUTPUTFILE=hybrid_400.1650036.out
+LSB_MCPU_HOSTS=polus-c3-ib.bmc.hpc.cs.msu.ru 16 
+LSB_QUEUE=short
+LSB_OUTDIR=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/Prac1
+LSB_ECHKPNT_RSH_CMD=ssh
+LSB_XFER_OP=
+LSB_EEXEC_REAL_GID=
+LSB_BIND_CPU_LIST=0,1,2,3,8,9,10,11,16,17,18,19,24,25,26,27,32,33,34,35,40,41,42,43,48,49,50,51,56,57,58,59,64,65,66,67,72,73,74,75,80,81,82,83,88,89,90,91,96,97,98,99,104,105,106,107,112,113,114,115,120,121,122,123
+LSB_DJOB_RANKFILE=/home_edu/edu-cmc-skmodel26-609/edu-cmc-skmodel26-609-09/.lsbatch/1796580023.1650036.hostfile

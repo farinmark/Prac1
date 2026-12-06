@@ -16,10 +16,16 @@ std::vector<double> sd, su, rd, ru;
 }
 
 void init(int* argc, char*** argv) {
+#ifdef _OPENMP
+    MPI_Init_thread(argc, argv, MPI_THREAD_FUNNELED, &g_provided);
+#else
     MPI_Init(argc, argv);
+#endif
     MPI_Comm_rank(MPI_COMM_WORLD, &g_rank);
     MPI_Comm_size(MPI_COMM_WORLD, &g_size);
-
+#ifdef _OPENMP
+    if (g_provided < MPI_THREAD_FUNNELED) abort("MPI_THREAD_FUNNELED is required");
+#endif
 }
 
 void finalize() {

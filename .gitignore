@@ -1,6 +1,12 @@
 /bin/
 /Prac1_smoothed/
 /padding_study/
-/analysis/
+/analysis/*
+!/analysis/mpi_report.py
 /results_mpi/meta/
 /results_mpi/lsf_early/
+hybrid*
+Makefile
+Prac1_final_source*
+final_report
+analysis

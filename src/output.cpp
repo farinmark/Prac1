@@ -18,6 +18,15 @@
 
 static int num_threads() {
 #ifdef _OPENMP
+    if (comm::is_mpi()) {
+        int team_size = 1;
+#pragma omp parallel
+        {
+#pragma omp master
+            team_size = omp_get_num_threads();
+        }
+        return team_size;
+    }
     return omp_get_max_threads();
 #else
     return 1;
@@ -31,7 +40,7 @@ static std::string env_or(const char* name, const char* def) {
 
 const char* code_name() {
 #ifdef _OPENMP
-    return "omp";
+    return comm::is_mpi() ? "hybrid" : "omp";
 #else
     return comm::is_mpi() ? "mpi" : "serial";
 #endif
